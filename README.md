@@ -1,43 +1,57 @@
-# Stripe billing examples for coding agents
+# RevenueCheck AI · Stripe billing regression tests
 
-Five minimal, synthetic examples from RevenueCheck AI. Each illustrates an intentionally incorrect billing result and a corrected one under a single business rule. No packages, login, credentials or network required.
+Run 20 synthetic billing scenarios locally in Node.js, compare one value from your own test harness, or use the read-only MCP server from your coding agent. No Stripe keys, third-party runtime dependencies or telemetry. The examples never connect to an app, process payments or read your repository.
 
-## Run the examples
+## Quick start
 
-Review replay.mjs first. In the project folder use Node.js 20 or later.
+Use Node.js 20 or newer. Review the source before running it.
 
-    node replay.mjs
-    node replay.mjs credits
+```sh
+git clone https://github.com/RevenueCheckAI/stripe-billing-examples.git
+cd stripe-billing-examples
+node cli.mjs list
+node cli.mjs test credits
+node cli.mjs test concurrent-grants
+node --test
+```
 
-Valid names are credits, access, decline, proration and cancel. Omitting a name runs all five. Each original implementation must fail its example and each corrected version must pass. Exit code 0 means that contrast was reproduced. It does not say anything about a real app. Unknown case names exit with code 2.
+A single $100 purchase should grant 100 credits once. Two notifications produce 200 credits in the faulty example and 100 after deduplication. Five concurrent handlers produce five ledger entries in the faulty example and only one in the correction. The latter uses deterministic interleaving to illustrate the race.
 
-## Use the JSON
+Run `node cli.mjs test` to see the original and corrected JSON for every scenario. The command exits 0 when all intentionally broken implementations fail and all corrections pass. Read the [20 test cases](SCENARIOS.md) for inputs, policies, units and suggested fixes.
 
-The fixtures directory contains the ten exact public API samples, with human-readable units, steps and proposed corrections. The standalone script uses raw numbers and explicit units instead. The comparison is local and deterministic. The script is illustrative, not production billing logic.
+## Check one value from your own test
 
-The skills/stripe-billing-examples folder contains an optional SKILL.md. A compatible agent can use it to draft a test after you review the instructions. No payment or account changes are included.
+Confirm that the sample policy and units match your application. Obtain a non-sensitive value from your own sandbox after the event has been processed. Example commands:
 
-See https://revenuecheck-ai.felinecabin32.chatgpt.site/guides for Stripe sandbox test plans and primary references. This is an independent early-access project.
+```sh
+node cli.mjs check credits 100
+node cli.mjs check concurrent-grants 1
+node cli.mjs check access Pro
+```
 
-## Check the examples
+A match exits 0. A mismatch, such as `node cli.mjs check credits 200`, exits 1. Invalid arguments exit 2. Checking one observation only verifies that value under the example policy. The caller is responsible for driving its integration, correlating events, and validating the ledger. Never pass identifiers, secrets or payment details.
 
-    node --test replay.test.mjs
+## Connect a coding agent with MCP
 
-This verifies the saved JSON against the replay script and checks the public OpenAPI contract. Everything runs locally using the Node.js standard library.
+After cloning, replace the absolute path below with your local path. Add this entry to a client that supports stdio servers. Keep existing servers in your configuration.
 
-## Explore the examples
+```json
+{
+  "mcpServers": {
+    "revenuecheck": {
+      "command": "node",
+      "args": ["/absolute/path/to/stripe-billing-examples/cli.mjs", "mcp"]
+    }
+  }
+}
+```
 
-| Scenario | Original | Corrected |
-| --- | --- | --- |
-| Duplicate payment notification | 200 credits | 100 credits |
-| Paid upgrade | Free | Pro |
-| Declined first payment | Pro | Free |
-| Mid-cycle price adjustment | $40 | $20 |
-| Scheduled cancellation | 0 days remaining | 20 days remaining |
+Call `list_billing_scenarios` with `{}`, then `compare_billing_scenario` with `{"scenario":"concurrent-grants"}`. Both tools return synthetic data. The server listens only on standard input and output. It does not expose a network port.
 
-- [Guide to reproducing each case in a sandbox](GUIDES.md)
-- [Agent instructions](skills/stripe-billing-examples/SKILL.md)
-- [Sample API schema](openapi.json)
-- [Interactive examples](https://revenuecheck-ai.felinecabin32.chatgpt.site/?utm_source=agent_docs#demo)
+Try asking your agent to design a test that delivers two Stripe events for the same purchase and verifies both the balance and the number of ledger entries. Review the [agent instructions](skills/stripe-billing-examples/SKILL.md).
 
-All values are fictional examples. Keep private code, credentials, receipts and actual customer data out of any public discussion.
+## Public examples and sandbox guides
+
+The [sample HTTP API](https://revenuecheck-ai.felinecabin32.chatgpt.site/agents?utm_source=github), [OpenAPI schema](openapi.json) and [sandbox guides](GUIDES.md) cover five core cases. The original command `node replay.mjs` and its ten saved JSON reports remain available for compatibility. Use the CLI or MCP for all 20 cases. Dollar amounts in the CLI are integer cents. The HTTP examples use formatted strings.
+
+[Request free pilot access](https://revenuecheck-ai.felinecabin32.chatgpt.site/?utm_source=github#access) if you want to test your application when integration is available. RevenueCheck AI is an independent pilot.
