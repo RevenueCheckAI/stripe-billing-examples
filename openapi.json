@@ -1,0 +1,108 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RevenueCheck AI sample billing scenarios",
+    "version": "0.1.0",
+    "description": "Fictional examples only. No access to live applications."
+  },
+  "servers": [
+    {
+      "url": "https://revenuecheck-ai.felinecabin32.chatgpt.site"
+    }
+  ],
+  "paths": {
+    "/api/demo": {
+      "get": {
+        "summary": "Read one prebuilt billing scenario",
+        "operationId": "readSample",
+        "parameters": [
+          {
+            "name": "scenario",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "credits",
+              "enum": [
+                "credits",
+                "access",
+                "decline",
+                "proration",
+                "cancel"
+              ]
+            }
+          },
+          {
+            "name": "fixture",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "original",
+              "enum": [
+                "original",
+                "corrected"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A simulated outcome",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "simulation": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "scenario": {
+                      "type": "string"
+                    },
+                    "fixture": {
+                      "type": "string"
+                    },
+                    "rule": {
+                      "type": "string"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "expected": {
+                      "type": "string"
+                    },
+                    "observed": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pass",
+                        "fail"
+                      ]
+                    },
+                    "finding": {
+                      "type": "string"
+                    },
+                    "suggested_change": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown scenario or fixture"
+          }
+        }
+      }
+    }
+  }
+}
