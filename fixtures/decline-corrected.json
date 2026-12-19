@@ -1,0 +1,16 @@
+{
+  "simulation": true,
+  "scenario": "decline",
+  "fixture": "corrected",
+  "steps": [
+    "Start on Free",
+    "Attempt the first payment",
+    "Decline the card and read access"
+  ],
+  "rule": "The app should wait for payment before granting Pro access.",
+  "expected": "Free",
+  "observed": "Free",
+  "status": "pass",
+  "finding": "The corrected example meets the stated rule.",
+  "suggested_change": null
+}

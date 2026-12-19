@@ -1,0 +1,16 @@
+{
+  "simulation": true,
+  "scenario": "cancel",
+  "fixture": "corrected",
+  "steps": [
+    "Prepay for 30 days",
+    "Schedule cancellation on day 10",
+    "Check remaining access"
+  ],
+  "rule": "Keep access until the paid period ends.",
+  "expected": "20 days left",
+  "observed": "20 days left",
+  "status": "pass",
+  "finding": "The corrected example meets the stated rule.",
+  "suggested_change": null
+}

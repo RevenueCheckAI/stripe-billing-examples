@@ -1,0 +1,16 @@
+{
+  "simulation": true,
+  "scenario": "access",
+  "fixture": "corrected",
+  "steps": [
+    "Start on Free",
+    "Settle a $29 Pro invoice",
+    "Read the plan in the app"
+  ],
+  "rule": "A paid Pro invoice should unlock Pro features.",
+  "expected": "Pro",
+  "observed": "Pro",
+  "status": "pass",
+  "finding": "The corrected example meets the stated rule.",
+  "suggested_change": null
+}

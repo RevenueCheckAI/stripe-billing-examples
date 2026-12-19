@@ -1,0 +1,16 @@
+{
+  "simulation": true,
+  "scenario": "credits",
+  "fixture": "original",
+  "steps": [
+    "Start with a zero balance",
+    "Pay $100 for 100 credits",
+    "Deliver payment notification twice"
+  ],
+  "rule": "Only the first delivery should change the balance.",
+  "expected": "100 credits",
+  "observed": "200 credits",
+  "status": "fail",
+  "finding": "The app added 100 credits each time it received the same payment.",
+  "suggested_change": "Record the payment ID with the balance update. Skip the second grant."
+}

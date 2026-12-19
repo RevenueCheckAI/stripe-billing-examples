@@ -1,0 +1,16 @@
+{
+  "simulation": true,
+  "scenario": "decline",
+  "fixture": "original",
+  "steps": [
+    "Start on Free",
+    "Attempt the first payment",
+    "Decline the card and read access"
+  ],
+  "rule": "The app should wait for payment before granting Pro access.",
+  "expected": "Free",
+  "observed": "Pro",
+  "status": "fail",
+  "finding": "The app granted access when checkout started, before the invoice was paid.",
+  "suggested_change": "Grant Pro only after confirming the first invoice is paid."
+}

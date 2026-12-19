@@ -1,0 +1,16 @@
+{
+  "simulation": true,
+  "scenario": "access",
+  "fixture": "original",
+  "steps": [
+    "Start on Free",
+    "Settle a $29 Pro invoice",
+    "Read the plan in the app"
+  ],
+  "rule": "A paid Pro invoice should unlock Pro features.",
+  "expected": "Pro",
+  "observed": "Free",
+  "status": "fail",
+  "finding": "Payment succeeded, but the account still has free access.",
+  "suggested_change": "Apply the paid invoice to the correct account and update its plan."
+}

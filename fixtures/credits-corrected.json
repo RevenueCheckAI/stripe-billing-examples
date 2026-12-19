@@ -1,0 +1,16 @@
+{
+  "simulation": true,
+  "scenario": "credits",
+  "fixture": "corrected",
+  "steps": [
+    "Start with a zero balance",
+    "Pay $100 for 100 credits",
+    "Deliver payment notification twice"
+  ],
+  "rule": "Only the first delivery should change the balance.",
+  "expected": "100 credits",
+  "observed": "100 credits",
+  "status": "pass",
+  "finding": "The corrected example meets the stated rule.",
+  "suggested_change": null
+}

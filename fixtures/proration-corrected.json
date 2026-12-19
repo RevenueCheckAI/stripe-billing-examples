@@ -1,0 +1,16 @@
+{
+  "simulation": true,
+  "scenario": "proration",
+  "fixture": "corrected",
+  "steps": [
+    "Start on the $20 plan",
+    "Upgrade at the exact midpoint",
+    "Read the net charge"
+  ],
+  "rule": "Charge half of the $40 difference for the remaining 15 days.",
+  "expected": "$20.00",
+  "observed": "$20.00",
+  "status": "pass",
+  "finding": "The corrected example meets the stated rule.",
+  "suggested_change": null
+}

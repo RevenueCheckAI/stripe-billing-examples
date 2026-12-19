@@ -1,0 +1,16 @@
+{
+  "simulation": true,
+  "scenario": "cancel",
+  "fixture": "original",
+  "steps": [
+    "Prepay for 30 days",
+    "Schedule cancellation on day 10",
+    "Check remaining access"
+  ],
+  "rule": "Keep access until the paid period ends.",
+  "expected": "20 days left",
+  "observed": "0 days left",
+  "status": "fail",
+  "finding": "The app removed access as soon as the customer scheduled cancellation.",
+  "suggested_change": "Use the effective end date when expiring the subscription."
+}
