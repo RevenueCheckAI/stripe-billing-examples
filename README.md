@@ -2,7 +2,18 @@
 
 Run 20 synthetic billing scenarios locally in Node.js, compare one value from your own test harness, or use the read-only MCP server from your coding agent. No Stripe keys, third-party runtime dependencies or telemetry. The examples never connect to an app, process payments or read your repository.
 
-## Quick start
+## Install from npm
+
+Use Node.js 20 or later. In a test folder, install the [0.1.0 release on npm](https://www.npmjs.com/package/revenuecheck/v/0.1.0) and compare five concurrent deliveries of a single payment.
+
+```sh
+npm install --save-exact --ignore-scripts revenuecheck@0.1.0
+npx --no-install revenuecheck test concurrent-grants
+```
+
+The original example records five grants and fails. The correction records one and passes. Run `npx --no-install revenuecheck list` for all 20 cases, or use `npx --no-install revenuecheck check credits 100` to check a single non-sensitive observation. For MCP, use the absolute path to `node_modules/revenuecheck/cli.mjs` with the argument `mcp`. See the [client configuration](https://revenuecheck-ai.felinecabin32.chatgpt.site/agents?utm_source=github#mcp).
+
+## Run from source
 
 Use Node.js 20 or newer. Review the source before running it.
 
