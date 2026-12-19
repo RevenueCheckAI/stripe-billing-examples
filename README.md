@@ -1,6 +1,29 @@
-# RevenueCheck AI · Stripe billing regression tests
+# Stripe webhook testing and billing regression tests for Node.js
 
-Run 20 synthetic billing scenarios locally in Node.js, compare one value from your own test harness, or use the read-only MCP server from your coding agent. No Stripe keys, third-party runtime dependencies or telemetry. The examples never connect to an app, process payments or read your repository.
+RevenueCheck AI helps coding agents test duplicate Stripe webhooks, double credits, refunds, failed payments and subscription access. Run 20 synthetic billing scenarios locally in Node.js, compare one value from your own test harness, or use the read-only MCP server from your coding agent. No Stripe keys, third-party runtime dependencies or telemetry. The examples never connect to an app, process payments or read your repository.
+
+## Test a Stripe webhook handler offline
+
+Start with one $100 purchase that should grant 100 credits once. Test the same event twice, two distinct event IDs for one session, five concurrent deliveries, two legitimate purchases and a pending payment that later succeeds. The last two are controls for handlers that skip valid orders or grant access too soon.
+
+Review the [single-file Node.js test suite](stripe-webhook.test.mjs). Run the following command from the cloned repository.
+
+```sh
+node --test stripe-webhook.test.mjs
+```
+
+The default run exercises an in-memory example. To test your own logic, [connect an isolated project adapter](WEBHOOK-TESTS.md) and check both the account balance and the number of ledger entries. The adapter suite is a separate download from the npm CLI. No Stripe account is required. It skips HTTP and signature verification.
+
+## Find a test by symptom
+
+| What went wrong | Worked example | Local scenario |
+| --- | --- | --- |
+| One purchase added two grants | [Webhook retries and concurrent workers](https://revenuecheck-ai.felinecabin32.chatgpt.site/guides/stripe-webhook-testing-nodejs) | `concurrent-grants` |
+| A paid customer still sees Free | [Diagnose a missing upgrade](https://revenuecheck-ai.felinecabin32.chatgpt.site/guides/stripe-invoice-paid-still-on-free-plan) | `access` |
+| A late failure removed Pro | [Replay out-of-order subscription updates](https://revenuecheck-ai.felinecabin32.chatgpt.site/guides/stripe-subscription-webhook-retries) | `stale-event` |
+| A partial refund removed too many credits | [Reconcile the refunded total](https://revenuecheck-ai.felinecabin32.chatgpt.site/guides/stripe-refund-webhook-tests) | `partial-refund` |
+| Upgrading seats overcharged the team | [Prorate seat changes and downgrades](https://revenuecheck-ai.felinecabin32.chatgpt.site/guides/stripe-proration-downgrade-seat-tests) | `seat-change` |
+| Two invoices contain the same usage | [Check the billing period boundary](https://revenuecheck-ai.felinecabin32.chatgpt.site/guides/stripe-invoice-amount-tests) | `usage-window` |
 
 ## Install from npm
 
